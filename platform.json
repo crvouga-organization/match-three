@@ -1,0 +1,15 @@
+{
+  "services": {
+    "match-three": {
+      "build": {
+        "dockerfile": "./Dockerfile",
+        "context": "."
+      },
+      "hostname": "matchthree.chrisvouga.dev",
+      "port": 80,
+      "env": {
+        "PORT": "80"
+      }
+    }
+  }
+}
