@@ -39,8 +39,8 @@ export const GameBoard = () => {
                   boardHeight={boardHeight}
                   boardWidth={boardWidth}
                 />
-              ) : null
-            )
+              ) : null,
+            ),
           )}
         </AnimatePresence>
       </Flipper>

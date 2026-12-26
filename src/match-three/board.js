@@ -42,7 +42,7 @@ export const createRandomBoard = (rowCount = 7, columnCount = 7) =>
   R.times(() => R.times(() => createRandomItem(), columnCount), rowCount);
 
 const mergeColumns = R.zipWith((item1, item2) =>
-  R.isNil(item1) || R.isNil(item2) ? null : item1
+  R.isNil(item1) || R.isNil(item2) ? null : item1,
 );
 
 const mergeBoards = R.zipWith(mergeColumns);
@@ -54,7 +54,7 @@ const toRowCount = R.pipe(R.head, R.length);
 const toIndexes = R.memoizeWith(
   (board) => R.join(", ", [toColumnCount(board), toRowCount(board)]),
   (board) =>
-    R.xprod(R.range(0, toColumnCount(board)), R.range(0, toRowCount(board)))
+    R.xprod(R.range(0, toColumnCount(board)), R.range(0, toRowCount(board))),
 );
 const toIndexesWhere = (predicate, board) =>
   R.filter((index) => predicate(index, R.path(index, board)), toIndexes(board));
@@ -74,17 +74,17 @@ const clearColumnMatchings = R.map(
     R.map(
       R.when(
         R.pipe(R.length, R.gte(R.__, MATCHING_SIZE)),
-        R.map(R.always(null))
-      )
+        R.map(R.always(null)),
+      ),
     ),
-    R.unnest
-  )
+    R.unnest,
+  ),
 );
 
 const clearRowMatchings = R.pipe(
   R.transpose,
   clearColumnMatchings,
-  R.transpose
+  R.transpose,
 );
 
 const clearMatchings = (board) =>
@@ -116,14 +116,14 @@ const clearRadius = (index1, board) =>
   R.reduce(
     (board, index) => setIndex(index, null, board),
     board,
-    toIndexesWhere((index2) => distance(index1, index2) <= BOMB_RADIUS, board)
+    toIndexesWhere((index2) => distance(index1, index2) <= BOMB_RADIUS, board),
   );
 
 const clearRadiusBombs = (board) =>
   R.reduce(
     (runningBoard, index) => clearRadius(index, runningBoard),
     board,
-    R.intersection(toMatchingIndexes(board), toRadiusBombIndexes(board))
+    R.intersection(toMatchingIndexes(board), toRadiusBombIndexes(board)),
   );
 
 /* 
@@ -145,7 +145,7 @@ const clearColorBombs = (board) =>
     (runningBoard, index) =>
       clearColor(R.path(index, board).color, runningBoard),
     board,
-    R.intersection(toMatchingIndexes(board), toColorBombIndexes(board))
+    R.intersection(toMatchingIndexes(board), toColorBombIndexes(board)),
   );
 
 /* 
@@ -165,14 +165,14 @@ const clearColumn = (columnIndex, board) =>
   R.reduce(
     (runningBoard, index) => setIndex(index, null, runningBoard),
     board,
-    toIndexesWhere((index) => index[0] === columnIndex, board)
+    toIndexesWhere((index) => index[0] === columnIndex, board),
   );
 
 const clearColumnLineBombs = (board) =>
   R.reduce(
     (runningBoard, index) => clearColumn(index[0], runningBoard),
     board,
-    R.intersection(toColumnMatchingIndexes(board), toLineBombIndexes(board))
+    R.intersection(toColumnMatchingIndexes(board), toLineBombIndexes(board)),
   );
 
 //
@@ -181,14 +181,14 @@ const clearRow = (rowIndex, board) =>
   R.reduce(
     (runningBoard, index) => setIndex(index, null, runningBoard),
     board,
-    toIndexesWhere((index) => index[1] === rowIndex, board)
+    toIndexesWhere((index) => index[1] === rowIndex, board),
   );
 
 const clearRowLineBombs = (board) =>
   R.reduce(
     (runningBoard, index) => clearRow(index[1], runningBoard),
     board,
-    R.intersection(toRowMatchingIndexes(board), toLineBombIndexes(board))
+    R.intersection(toRowMatchingIndexes(board), toLineBombIndexes(board)),
   );
 
 /* 
@@ -235,8 +235,8 @@ export const isStable = R.converge(R.equals, [R.identity, clear]);
 export const swap = R.curry((index1, index2, board) =>
   R.pipe(
     R.assocPath(index1, R.path(index2, board)),
-    R.assocPath(index2, R.path(index1, board))
-  )(board)
+    R.assocPath(index2, R.path(index1, board)),
+  )(board),
 );
 
 /* 
