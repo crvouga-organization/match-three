@@ -13,5 +13,5 @@ export const distance = R.pipe(
   R.zipWith(R.subtract),
   R.map(sqr),
   R.sum,
-  Math.sqrt
+  Math.sqrt,
 );

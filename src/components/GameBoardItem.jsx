@@ -18,7 +18,7 @@ const colorToMuiColor = (color) =>
     blue,
     green,
     purple,
-  }[color]);
+  })[color];
 
 const useStyles = makeStyles((theme) => ({
   item: {

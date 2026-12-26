@@ -27,14 +27,8 @@ const selectedVariants = {
 export const GameBoardSlot = (props) => {
   const { rowIndex, columnIndex, boardHeight, boardWidth, item } = props;
 
-  const {
-    grabbed,
-    columnCount,
-    rowCount,
-    grab,
-    drop,
-    status,
-  } = useMatchThree();
+  const { grabbed, columnCount, rowCount, grab, drop, status } =
+    useMatchThree();
   const isCollapsing = status === Status.COLLAPSING;
   const isGrabbed = R.equals(grabbed, [columnIndex, rowIndex]);
   const [isHovering, setIsHovering] = useState(false);
@@ -42,10 +36,10 @@ export const GameBoardSlot = (props) => {
   const variant = isCollapsing
     ? "notSelected"
     : isGrabbed
-    ? "selected"
-    : isHovering
-    ? "hover"
-    : "notSelected";
+      ? "selected"
+      : isHovering
+        ? "hover"
+        : "notSelected";
 
   const handleGrab = () => {
     if (isGrabbed) {
