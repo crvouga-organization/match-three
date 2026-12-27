@@ -117,3 +117,11 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+# OpenTofu state, saved plans and credential inputs
+.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
+*.tfvars.json
+*.backend.json
+app-secrets.json
